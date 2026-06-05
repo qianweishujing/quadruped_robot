@@ -1,0 +1,74 @@
+# Control system parameters
+
+control:
+  # Control loop rate (Hz)
+  update_rate: 50
+  
+  # Motion limits
+  max_linear_speed: 1.0      # m/s
+  max_angular_speed: 1.0     # rad/s
+  
+  # Body control parameters
+  body:
+    # Position control
+    kp_x: 1.0               # Proportional gain for x position
+    kd_x: 0.5               # Derivative gain for x position
+    ki_x: 0.1               # Integral gain for x position
+    
+    kp_y: 1.0
+    kd_y: 0.5
+    ki_y: 0.1
+    
+    kp_z: 2.0
+    kd_z: 1.0
+    ki_z: 0.2
+    
+    # Attitude control
+    kp_roll: 1.5            # Roll angle control
+    kd_roll: 0.5
+    
+    kp_pitch: 1.5           # Pitch angle control
+    kd_pitch: 0.5
+    
+    kp_yaw: 1.0             # Yaw angle control
+    kd_yaw: 0.3
+  
+  # Leg control parameters
+  leg:
+    # Joint position control gains
+    kp: 1.0                 # Proportional gain
+    ki: 0.1                 # Integral gain
+    kd: 0.5                 # Derivative gain
+    
+    # Joint velocity limits (rad/s)
+    max_joint_speed: 3.0
+    
+    # Joint position limits (rad)
+    joint_limits:
+      - [-1.57, 1.57]       # Joint 0 (coxa)
+      - [-2.36, 0.0]        # Joint 1 (femur)
+      - [0.0, 2.36]         # Joint 2 (tibia)
+
+# Gait parameters
+gait:
+  # Default gait parameters
+  cycle_time:
+    walk: 2.0               # seconds
+    trot: 1.0
+    canter: 0.8
+    gallop: 0.6
+  
+  # Stance and swing duty factor
+  duty_factor:
+    walk: 0.75
+    trot: 0.5
+    canter: 0.5
+    gallop: 0.4
+  
+  # Step parameters
+  step_length: 0.15         # Maximum step length (m)
+  step_height: 0.05         # Step height (m)
+  
+  # Stability parameters
+  enable_stability_control: true
+  com_offset_scale: 0.02    # Center of mass offset scale
