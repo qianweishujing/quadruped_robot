@@ -1,0 +1,53 @@
+# Robot physical parameters
+
+robot:
+  # Dimensions
+  body_length: 0.5          # m
+  body_width: 0.3           # m
+  body_height: 0.2          # m (standing height)
+  
+  # Mass properties
+  mass: 10.0                # kg (total)
+  
+  # Leg configuration
+  num_legs: 4
+  
+  # Leg segment lengths
+  leg:
+    l1: 0.08                # Coxa length (m)
+    l2: 0.2                 # Femur length (m)
+    l3: 0.2                 # Tibia length (m)
+    
+    # Mass distribution
+    mass_coxa: 0.5          # kg
+    mass_femur: 1.0         # kg
+    mass_tibia: 0.5         # kg
+  
+  # Contact properties
+  contact:
+    friction_coefficient: 0.5
+    restitution: 0.0
+  
+  # Default standing posture
+  default_stance:
+    body_height: 0.15       # m
+    leg_spread: 0.3         # m (lateral spread)
+  
+  # Joint properties
+  joint:
+    friction: 0.1           # Joint friction coefficient
+    damping: 0.01           # Joint damping
+
+# Simulation parameters
+simulation:
+  gravity: 9.81             # m/s^2
+  
+  # Physics engine settings
+  physics:
+    timestep: 0.001         # s
+    substeps: 4
+    
+  # Ground properties
+  ground:
+    friction: 0.8
+    restitution: 0.1
